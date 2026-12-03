@@ -156,3 +156,64 @@ body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org
 .dl-banner h1{font-size:clamp(2.4rem,4.6vw,4rem);margin:0 0 1rem}
 .dl-banner__sub{max-width:46ch;margin:0 auto;line-height:1.75}
 .dl-shop{border-top:0}
+
+/* Product gallery: one main image, square thumbnails below */
+.dl-product-gallery {}
+.product-information__media slideshow-controls[thumbnails]{
+  --slideshow-thumbnails-padding-block: 0.85rem;
+  --slideshow-thumbnails-padding-inline: 0;
+}
+.product-information__media slideshow-controls[thumbnails][pagination-position='center']{
+  justify-content: flex-start;
+}
+.product-information__media .slideshow-controls__thumbnails{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  padding-inline: 0;
+  padding-block: 0.85rem 0;
+}
+.product-information__media .slideshow-controls__thumbnail{
+  box-sizing: border-box;
+  width: clamp(3.5rem, 14vw, 4.75rem);
+  height: clamp(3.5rem, 14vw, 4.75rem);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  overflow: hidden;
+  opacity: .8;
+  background: var(--dl-cream, #F4EFE6);
+}
+.product-information__media .slideshow-controls__thumbnail img,
+.product-information__media .slideshow-controls__thumbnail .media,
+.product-information__media .slideshow-controls__thumbnail picture,
+.product-information__media .slideshow-controls__thumbnail .deferred-media{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+}
+.product-information__media .slideshow-controls__thumbnail[aria-selected='true']{
+  border-color: var(--dl-ink, #1F2428);
+  opacity: 1;
+  outline: none;
+  box-shadow: none;
+}
+@media (max-width: 749px){
+  .product-information__media .slideshow-controls__thumbnail{
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .product-information__media .slideshow-controls__thumbnails{
+    gap: 0.5rem;
+  }
+}
+
+/* Hide You may also like until real product cards exist, so empty skeleton cells never sit on the page */
+product-recommendations:not(:has(.resource-list__item)),
+product-recommendations:has([data-has-recommendations='false']){
+  display: none;
+}
