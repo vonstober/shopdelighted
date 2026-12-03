@@ -9,14 +9,56 @@
  */
 {
   "sections": {
-    "dl_hero": {"type": "dl-hero", "settings": {"button_link": "shopify://pages/store"}},
-    "dl_marquee": {"type": "dl-marquee", "settings": {}},
-    "dl_trio": {"type": "dl-trio", "settings": {"collection": "gift-bags"}},
-    "dl_steps": {"type": "dl-steps", "settings": {}},
-    "dl_divider": {"type": "dl-divider", "settings": {}},
-    "dl_split": {"type": "dl-split", "settings": {"link": "https://www.instagram.com/paperdelightsburien/"}},
-    "dl_note": {"type": "dl-note", "settings": {}},
-    "dl_visit": {"type": "dl-visit", "settings": {"link": "shopify://pages/visit"}}
+    "dl_hero": {
+      "type": "dl-hero",
+      "settings": {
+        "button_link": "shopify://pages/store",
+        "image": "shopify://shop_images/hero-storefront-placeholder.jpg"
+      }
+    },
+    "dl_marquee": {
+      "type": "dl-marquee",
+      "settings": {}
+    },
+    "dl_trio": {
+      "type": "dl-trio",
+      "settings": {
+        "collection": "gift-bags"
+      }
+    },
+    "dl_steps": {
+      "type": "dl-steps",
+      "settings": {}
+    },
+    "dl_divider": {
+      "type": "dl-divider",
+      "settings": {}
+    },
+    "dl_split": {
+      "type": "dl-split",
+      "settings": {
+        "link": "https://www.instagram.com/paperdelightsburien/"
+      }
+    },
+    "dl_note": {
+      "type": "dl-note",
+      "settings": {}
+    },
+    "dl_visit": {
+      "type": "dl-visit",
+      "settings": {
+        "link": "shopify://pages/visit"
+      }
+    }
   },
-  "order": ["dl_hero", "dl_marquee", "dl_trio", "dl_steps", "dl_divider", "dl_split", "dl_note", "dl_visit"]
+  "order": [
+    "dl_hero",
+    "dl_marquee",
+    "dl_trio",
+    "dl_steps",
+    "dl_divider",
+    "dl_split",
+    "dl_note",
+    "dl_visit"
+  ]
 }
