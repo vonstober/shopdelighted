@@ -1,0 +1,16 @@
+{%- comment -%} Letterpress-style note card with a deckled edge (SVG displacement filter). {%- endcomment -%}
+<section class="dl-note">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="dl-deckle"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+  <div class="dl-note__card">
+    <p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>
+    <blockquote>{{ section.settings.message }}</blockquote>
+    <p class="dl-note__sig">{{ section.settings.signature }}</p>
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted note card","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"A note"},
+{"type":"textarea","id":"message","label":"Message","default":"A gift tends to mean most when it is chosen with care. Each bag is gathered with that in mind."},
+{"type":"text","id":"signature","label":"Signature","default":"Paper Delights, Burien"}
+],"presets":[{"name":"Delighted note card"}]}
+{% endschema %}

@@ -1,0 +1,19 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {"type": "dl-banner", "settings": {}},
+    "grid": {"type": "dl-shop-grid", "settings": {"collection": "gift-bags"}},
+    "divider": {"type": "dl-divider", "settings": {}},
+    "note": {"type": "dl-story", "settings": {"heading": "A note on the selection", "body": "<p>The gift bags are kept deliberately few. Each one is assembled in the Burien shop and tends to change a little with the seasons, so contents may vary slightly from the photographs.</p>", "link_label": ""}},
+    "strip": {"type": "dl-visit", "settings": {"link": "shopify://pages/shipping-and-pickup", "link_label": "Shipping and pickup details", "heading": "Pickup and shipping", "eyebrow": "Good to know"}}
+  },
+  "order": ["banner", "grid", "divider", "note", "strip"]
+}

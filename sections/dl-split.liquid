@@ -1,0 +1,29 @@
+{%- comment -%} Editorial split: image left, text right, with an Instagram link. {%- endcomment -%}
+<section class="dl-split">
+  <div class="dl-wrap dl-split__grid">
+    <div class="dl-split__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.image.alt }}
+      {%- else -%}
+        <div class="dl-split__ph"><span>{{ section.settings.placeholder_text }}</span></div>
+      {%- endif -%}
+    </div>
+    <div class="dl-split__text">
+      <p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="dl-split__body">{{ section.settings.body }}</div>
+      {%- if section.settings.link_label != blank and section.settings.link != blank -%}<a class="dl-btn" href="{{ section.settings.link }}" target="_blank" rel="noopener">{{ section.settings.link_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted from the shop","settings":[
+{"type":"image_picker","id":"image","label":"Image"},
+{"type":"text","id":"placeholder_text","label":"Placeholder caption","default":"Shop photograph, placeholder"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"From the shop"},
+{"type":"text","id":"heading","label":"Heading","default":"Found, folded and tied in Burien"},
+{"type":"richtext","id":"body","label":"Text","default":"<p>Paper, ribbon and small treasures tend to arrive in the shop a few at a time. Follow along on Instagram to see what has been gathered lately.</p>"},
+{"type":"text","id":"link_label","label":"Link label","default":"@paperdelightsburien"},
+{"type":"url","id":"link","label":"Link"}
+],"presets":[{"name":"Delighted from the shop"}]}
+{% endschema %}

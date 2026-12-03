@@ -1,0 +1,12 @@
+{%- comment -%} Slow small-caps ribbon. Text is duplicated for a seamless loop. Static when reduced motion is requested. {%- endcomment -%}
+<section class="dl-marquee" aria-label="{{ section.settings.text | strip_html | escape }}">
+  <div class="dl-marquee__track" style="--dl-marquee-speed: {{ section.settings.speed }}s">
+    {%- for i in (1..4) -%}<span class="dl-marquee__item"{% if i > 1 %} aria-hidden="true"{% endif %}>{{ section.settings.text }}<i class="dl-marquee__dot">&middot;</i></span>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted ribbon","settings":[
+{"type":"text","id":"text","label":"Ribbon text","default":"Thoughtfully gathered in Burien · Free local pickup · Gift wrapped by hand"},
+{"type":"range","id":"speed","label":"Loop duration (seconds, higher is slower)","min":30,"max":120,"step":5,"default":70}
+],"presets":[{"name":"Delighted ribbon"}]}
+{% endschema %}

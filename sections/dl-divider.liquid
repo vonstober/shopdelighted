@@ -1,0 +1,15 @@
+{%- comment -%} Bow line-art divider. Inline SVG, inherits text color. {%- endcomment -%}
+<div class="dl-divider" role="presentation">
+  <span class="dl-divider__line"></span>
+  <svg viewBox="0 0 120 44" width="{{ section.settings.size }}" height="auto" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+    <path d="M60 20C50 4 28 2 24 14C21 25 42 27 60 20C78 27 99 25 96 14C92 2 70 4 60 20Z"/>
+    <path d="M60 20C57 29 52 36 45 41M60 20C63 29 68 36 75 41"/>
+    <circle cx="60" cy="20" r="2.2"/>
+  </svg>
+  <span class="dl-divider__line"></span>
+</div>
+{% schema %}
+{"name":"Delighted bow divider","settings":[
+{"type":"range","id":"size","label":"Bow width (px)","min":60,"max":200,"step":10,"default":100}
+],"presets":[{"name":"Delighted bow divider"}]}
+{% endschema %}

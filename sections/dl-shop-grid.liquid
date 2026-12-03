@@ -1,0 +1,31 @@
+{%- comment -%} Shop-all grid for the Store page. Shows up to 24 products from the chosen collection. {%- endcomment -%}
+{%- assign col = section.settings.collection -%}
+<section class="dl-trio dl-shop">
+  <div class="dl-wrap">
+    <ul class="dl-trio__grid">
+      {%- if col != blank -%}
+      {%- for product in col.products limit: 24 -%}
+        <li class="dl-card">
+          <a href="{{ product.url }}" class="dl-card__link">
+            <div class="dl-card__media">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 30vw, 90vw', alt: product.title }}
+                {%- if product.images[1] -%}{{ product.images[1] | image_url: width: 900 | image_tag: loading: 'lazy', class: 'dl-card__alt', alt: '' }}{%- endif -%}
+              {%- else -%}
+                <div class="dl-card__ph"></div>
+              {%- endif -%}
+            </div>
+            <h3>{{ product.title }}</h3>
+            <p class="dl-card__price">{{ product.price | money }}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted shop grid","settings":[
+{"type":"collection","id":"collection","label":"Collection to show"}
+],"presets":[{"name":"Delighted shop grid"}]}
+{% endschema %}
