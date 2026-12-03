@@ -37,3 +37,62 @@ h1,h2,h3{font-weight:400}
 .dl-visit__body p{margin:0 0 .75rem}
 .dl-visit__note{border-left:1px solid rgba(31,36,40,.35);padding-left:clamp(1.5rem,4vw,4rem)}
 @media(max-width:749px){.dl-visit__grid{grid-template-columns:1fr}.dl-visit__note{border-left:0;border-top:1px solid rgba(31,36,40,.35);padding:2rem 0 0}}
+
+/* ==========================================================
+   Delighted custom layer. Overrides stock Horizon styling.
+   ========================================================== */
+
+/* --- Header: centered letter-spaced wordmark, small-caps nav, hairline --- */
+.header-logo{font-size:1.5rem;letter-spacing:.42em;padding-inline-start:.42em}
+.header__row--bottom .menu-list__link,
+.header__row--bottom a,
+header-component nav a{font-variant-caps:all-small-caps;letter-spacing:.2em;font-size:.95rem;text-transform:none}
+.header__row--bottom{border-top:0}
+
+/* --- Buttons: outlined charcoal, sage hover (base look set in theme settings) --- */
+:is(.button,.button-primary,.button-secondary,.shopify-payment-button__button){
+  border-radius:0;letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+:is(.button,.button-primary,.button-secondary,.shopify-payment-button__button):hover{
+  background-color:var(--dl-sage)!important;color:var(--dl-ink)!important;border-color:var(--dl-ink)!important}
+
+/* --- Product cards: serif titles, quiet price, more air --- */
+:is(product-card,.product-card) :is(h3,h4,.product-title,[class*="title"]){font-family:var(--font-heading--family);font-weight:400;font-size:1.35rem;letter-spacing:0}
+:is(product-card,.product-card) :is(.price,[class*="price"]){font-size:.85rem;letter-spacing:.08em;opacity:.7}
+.product-grid,.resource-list{row-gap:clamp(2.5rem,5vw,4.5rem)}
+
+/* --- Product page: gift-details accordion --- */
+.dl-gift{border-top:1px solid var(--dl-line);margin-top:1.5rem}
+.dl-gift__row{border-bottom:1px solid var(--dl-line)}
+.dl-gift__row summary{list-style:none;cursor:pointer;padding:1.1rem 0;font-family:var(--font-heading--family);font-size:1.2rem;display:flex;justify-content:space-between;align-items:center}
+.dl-gift__row summary::-webkit-details-marker{display:none}
+.dl-gift__row summary::after{content:"+";font-family:var(--font-body--family);font-size:1.1rem;transition:transform .3s ease}
+.dl-gift__row[open] summary::after{transform:rotate(45deg)}
+.dl-gift__body{padding:0 0 1.25rem;line-height:1.75;opacity:.85}
+.dl-gift__body p{margin:0 0 .5rem}
+
+/* --- Footer --- */
+.dl-footer{padding:clamp(3rem,6vw,5rem) 0 2rem;border-top:1px solid var(--dl-line)}
+.dl-footer__grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
+.dl-footer__monogram{display:inline-flex;width:64px;height:64px;border:1px solid var(--dl-ink);border-radius:50%;align-items:center;justify-content:center;font-family:var(--font-heading--family);font-size:1.9rem}
+.dl-footer__monogram-img{width:64px;height:auto}
+.dl-footer__tag{font-size:.85rem;letter-spacing:.08em;opacity:.7;margin:1rem 0 0}
+.dl-footer__text{line-height:1.8}
+.dl-footer__text p{margin:0 0 .6rem}
+.dl-footer__links{list-style:none;margin:0;padding:0;line-height:2}
+.dl-footer__links a{text-decoration:none;color:inherit}
+.dl-footer__links a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:899px){.dl-footer__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:549px){.dl-footer__grid{grid-template-columns:1fr}}
+
+/* --- Quiet inputs and quantity selector (remove stock rounded look) --- */
+input,select,textarea,quantity-selector-component,.quantity-selector{border-radius:0}
+
+/* --- Motion: soft fade-up on load. Disabled for reduced-motion users. --- */
+@keyframes dl-fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.dl-hero__text,.dl-hero__art,.dl-card,.dl-story__inner,.dl-visit__grid>*,.dl-footer__grid>*,.dl-gift{animation:dl-fade-up .9s cubic-bezier(.2,.6,.2,1) both}
+.dl-hero__art,.dl-card:nth-child(2){animation-delay:.12s}
+.dl-card:nth-child(3){animation-delay:.24s}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,50 @@
+{%- comment -%}
+  Delighted custom footer. Replaces the stock Horizon footer.
+  Monogram slot, Burien address and hours, a link list, and a short pickup note.
+  All copy is editable in the theme editor.
+{%- endcomment -%}
+<footer class="dl-footer">
+  <div class="dl-wrap dl-footer__grid">
+    <div class="dl-footer__mark">
+      {%- if section.settings.monogram != blank -%}
+        {{ section.settings.monogram | image_url: width: 240 | image_tag: loading: 'lazy', class: 'dl-footer__monogram-img', alt: section.settings.monogram_text }}
+      {%- else -%}
+        <span class="dl-footer__monogram" aria-hidden="true">{{ section.settings.monogram_text }}</span>
+      {%- endif -%}
+      <p class="dl-footer__tag">{{ section.settings.tagline }}</p>
+    </div>
+    <div>
+      <p class="dl-eyebrow">{{ section.settings.address_heading }}</p>
+      <div class="dl-footer__text">{{ section.settings.address }}</div>
+    </div>
+    <div>
+      <p class="dl-eyebrow">{{ section.settings.menu_heading }}</p>
+      <ul class="dl-footer__links">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div>
+      <p class="dl-eyebrow">{{ section.settings.note_heading }}</p>
+      <div class="dl-footer__text">{{ section.settings.note }}</div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Delighted footer",
+  "settings": [
+    {"type": "image_picker", "id": "monogram", "label": "Monogram image (SVG or PNG)"},
+    {"type": "text", "id": "monogram_text", "label": "Monogram letter (used until an image is added)", "default": "D"},
+    {"type": "text", "id": "tagline", "label": "Tagline", "default": "By Paper Delights, Burien"},
+    {"type": "text", "id": "address_heading", "label": "Address heading", "default": "Visit"},
+    {"type": "richtext", "id": "address", "label": "Address and hours", "default": "<p>901 SW 152nd Street<br>Burien, WA 98166</p><p>Open daily, 10am to 5pm.</p>"},
+    {"type": "text", "id": "menu_heading", "label": "Links heading", "default": "Explore"},
+    {"type": "link_list", "id": "menu", "label": "Link list", "default": "footer"},
+    {"type": "text", "id": "note_heading", "label": "Note heading", "default": "Pickup and shipping"},
+    {"type": "richtext", "id": "note", "label": "Pickup and shipping note", "default": "<p>Free pickup in Burien. Flat-rate shipping within the United States.</p>"}
+  ],
+  "presets": [{"name": "Delighted footer"}]
+}
+{% endschema %}

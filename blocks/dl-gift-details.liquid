@@ -1,0 +1,33 @@
+{%- comment -%}
+  Delighted gift-details accordion for the product page.
+  Three native details/summary rows, no JavaScript. Copy is editable per block.
+{%- endcomment -%}
+<div class="dl-gift" {{ block.shopify_attributes }}>
+  {%- for i in (1..3) -%}
+    {%- assign t_key = 'title_' | append: i -%}
+    {%- assign b_key = 'body_' | append: i -%}
+    {%- assign t = block.settings[t_key] -%}
+    {%- assign b = block.settings[b_key] -%}
+    {%- if t != blank -%}
+      <details class="dl-gift__row"{% if i == 1 and block.settings.open_first %} open{% endif %}>
+        <summary>{{ t }}</summary>
+        <div class="dl-gift__body">{{ b }}</div>
+      </details>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+{% schema %}
+{
+  "name": "Gift details",
+  "tag": null,
+  "settings": [
+    {"type": "checkbox", "id": "open_first", "label": "Open the first row by default", "default": false},
+    {"type": "text", "id": "title_1", "label": "Row 1 title", "default": "What is inside"},
+    {"type": "richtext", "id": "body_1", "label": "Row 1 text", "default": "<p>Contents are placeholder and will be listed here once the bag is finalized.</p>"},
+    {"type": "text", "id": "title_2", "label": "Row 2 title", "default": "Gifting and wrapping"},
+    {"type": "richtext", "id": "body_2", "label": "Row 2 text", "default": "<p>Each bag is generally wrapped and tied by hand. A short note can usually be included.</p>"},
+    {"type": "text", "id": "title_3", "label": "Row 3 title", "default": "Pickup and shipping"},
+    {"type": "richtext", "id": "body_3", "label": "Row 3 text", "default": "<p>Free pickup in Burien, or flat-rate shipping within the United States.</p>"}
+  ]
+}
+{% endschema %}

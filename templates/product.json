@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "product-information",
@@ -298,6 +299,10 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "dl_gift_details": {
+              "type": "dl-gift-details",
+              "settings": {}
             }
           },
           "block_order": [
@@ -305,6 +310,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "dl_gift_details",
             "text_aEtTtq"
           ]
         }
