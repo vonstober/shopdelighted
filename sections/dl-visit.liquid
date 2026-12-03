@@ -1,0 +1,25 @@
+<section class="dl-visit">
+  <div class="dl-wrap dl-visit__grid">
+    <div>
+      <p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="dl-visit__body">{{ section.settings.address }}</div>
+      {% if section.settings.link_label != blank %}<a class="dl-btn" href="{{ section.settings.link }}">{{ section.settings.link_label }}</a>{% endif %}
+    </div>
+    <div class="dl-visit__note">
+      <p class="dl-eyebrow">{{ section.settings.note_eyebrow }}</p>
+      <div class="dl-visit__body">{{ section.settings.note }}</div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted visit","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Visit"},
+{"type":"text","id":"heading","label":"Heading","default":"Visit the Burien shop"},
+{"type":"richtext","id":"address","label":"Address and hours","default":"<p>901 SW 152nd Street<br>Burien, WA 98166</p><p>Open daily, 10am to 5pm.</p>"},
+{"type":"text","id":"link_label","label":"Link label","default":"Plan a visit"},
+{"type":"url","id":"link","label":"Link"},
+{"type":"text","id":"note_eyebrow","label":"Note eyebrow","default":"Pickup and shipping"},
+{"type":"richtext","id":"note","label":"Pickup and shipping note","default":"<p>Free pickup in Burien, with orders generally ready within 1 to 2 business days.</p><p>Flat-rate shipping within the United States. Local delivery is not offered.</p>"}
+],"presets":[{"name":"Delighted visit"}]}
+{% endschema %}

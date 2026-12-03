@@ -1,0 +1,16 @@
+<section class="dl-story">
+  <div class="dl-story__inner">
+    <hr class="dl-rule dl-rule--center">
+    <h2>{{ section.settings.heading }}</h2>
+    <div class="dl-story__body">{{ section.settings.body }}</div>
+    {% if section.settings.link_label != blank %}<a class="dl-btn" href="{{ section.settings.link }}">{{ section.settings.link_label }}</a>{% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted story","settings":[
+{"type":"text","id":"heading","label":"Heading","default":"A small shop, thoughtfully kept"},
+{"type":"richtext","id":"body","label":"Text","default":"<p>Paper Delights has long been a quiet corner of Burien for paper, cards and considered gifts. Delighted gathers a few of its favorite things into gift bags that tend to feel personal, unhurried and well made.</p>"},
+{"type":"text","id":"link_label","label":"Link label","default":"Read more"},
+{"type":"url","id":"link","label":"Link"}
+],"presets":[{"name":"Delighted story"}]}
+{% endschema %}

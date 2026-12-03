@@ -1,0 +1,29 @@
+<section class="dl-hero">
+  <div class="dl-wrap dl-hero__grid">
+    <div class="dl-hero__text">
+      <p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>
+      <hr class="dl-rule">
+      <h1>{{ section.settings.heading }}</h1>
+      <p class="dl-hero__sub">{{ section.settings.subheading }}</p>
+      {% if section.settings.button_label != blank %}<a class="dl-btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{% endif %}
+    </div>
+    <div class="dl-hero__art">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 50vw, 100vw', alt: section.settings.image.alt }}
+      {% else %}
+        <div class="dl-hero__ph"><span>{{ section.settings.placeholder_text }}</span></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted hero","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Burien, Washington"},
+{"type":"text","id":"heading","label":"Heading","default":"Delighted, by Paper Delights, Burien"},
+{"type":"textarea","id":"subheading","label":"Subheading","default":"A short, edited selection of gift bags, gathered with care and ready to give."},
+{"type":"text","id":"button_label","label":"Button label","default":"View the gift bags"},
+{"type":"url","id":"button_link","label":"Button link"},
+{"type":"image_picker","id":"image","label":"Image (watercolor storefront art)"},
+{"type":"text","id":"placeholder_text","label":"Placeholder caption","default":"Watercolor storefront art, placeholder"}
+],"presets":[{"name":"Delighted hero"}]}
+{% endschema %}

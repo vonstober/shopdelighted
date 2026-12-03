@@ -3,6 +3,10 @@
 
   @param {object} [product] - The product object, available on product pages for price meta tags.
 {% enddoc %}
+{%- if request.page_type == 'index' -%}
+  {%- assign page_title = 'Delighted by Paper Delights | Gift Bags from Burien, WA' -%}
+  {%- assign page_description = 'A short, edited selection of gift bags from Paper Delights in Burien, Washington. Free local pickup or flat-rate shipping.' -%}
+{%- endif -%}
 
 <meta charset="utf-8">
 <meta

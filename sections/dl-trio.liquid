@@ -1,0 +1,35 @@
+{%- assign col = section.settings.collection -%}
+<section class="dl-trio">
+  <div class="dl-wrap">
+    <header class="dl-trio__head">
+      <p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+    </header>
+    <ul class="dl-trio__grid">
+      {%- if col != blank and col.products_count > 0 -%}
+      {%- for product in col.products limit: 3 -%}
+        <li class="dl-card">
+          <a href="{{ product.url }}" class="dl-card__link">
+            <div class="dl-card__media">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 30vw, 90vw', alt: product.title }}
+              {%- else -%}
+                <div class="dl-card__ph"></div>
+              {%- endif -%}
+            </div>
+            <h3>{{ product.title }}</h3>
+            <p class="dl-card__price">{{ product.price | money }}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{"name":"Delighted featured trio","settings":[
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The gift bags"},
+{"type":"text","id":"heading","label":"Heading","default":"Three ways to say thank you"},
+{"type":"collection","id":"collection","label":"Collection (first three products are shown)"}
+],"presets":[{"name":"Delighted featured trio"}]}
+{% endschema %}
