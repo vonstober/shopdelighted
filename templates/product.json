@@ -303,6 +303,12 @@
             },
             "dl_gift_details": {
               "type": "dl-gift-details",
+              "settings": {
+                "body_2": "<p>Gift wrapping is included in the price, and each bag is generally wrapped and tied by hand in the Burien shop. A handwritten gift note can be added above.</p>"
+              }
+            },
+            "dl_gift_note": {
+              "type": "dl-gift-note",
               "settings": {}
             }
           },
@@ -310,6 +316,7 @@
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
+            "dl_gift_note",
             "buy_buttons_eYQEYi",
             "dl_gift_details",
             "text_aEtTtq"

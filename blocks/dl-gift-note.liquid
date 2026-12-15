@@ -1,0 +1,33 @@
+{%- comment -%}
+  Delighted handwritten gift note field.
+  Uses the form attribute so the line item property submits with the product form
+  (BuyButtons-ProductForm-<section id>) even though the block sits outside it.
+{%- endcomment -%}
+{%- assign dl_form_id = 'BuyButtons-ProductForm-' | append: section.id -%}
+<div class="dl-note-field" {{ block.shopify_attributes }}>
+  <p class="dl-note-field__included">{{ block.settings.included_text }}</p>
+  <label class="dl-note-field__label" for="DlGiftNote-{{ block.id }}">{{ block.settings.label }}</label>
+  <textarea
+    id="DlGiftNote-{{ block.id }}"
+    class="dl-note-field__input"
+    name="properties[Handwritten gift note]"
+    form="{{ dl_form_id }}"
+    rows="3"
+    maxlength="{{ block.settings.max_length }}"
+    placeholder="{{ block.settings.placeholder }}"
+  ></textarea>
+  {%- if block.settings.help != blank -%}<p class="dl-note-field__help">{{ block.settings.help }}</p>{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Handwritten gift note",
+  "tag": null,
+  "settings": [
+    {"type": "text", "id": "included_text", "label": "Included line", "default": "Gift wrapping is included in the price."},
+    {"type": "text", "id": "label", "label": "Field label", "default": "Add a handwritten gift note (optional)"},
+    {"type": "text", "id": "placeholder", "label": "Placeholder", "default": "A few words for the card, written by hand in the shop."},
+    {"type": "text", "id": "help", "label": "Help text", "default": "Leave blank if no note is needed."},
+    {"type": "range", "id": "max_length", "label": "Maximum characters", "min": 100, "max": 500, "step": 50, "default": 300}
+  ]
+}
+{% endschema %}
