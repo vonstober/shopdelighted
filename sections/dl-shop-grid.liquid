@@ -1,31 +1,42 @@
-{%- comment -%} Shop-all grid for the Store page. Shows up to 24 products from the chosen collection. {%- endcomment -%}
-{%- assign col = section.settings.collection -%}
-<section class="dl-trio dl-shop">
-  <div class="dl-wrap">
-    <ul class="dl-trio__grid">
-      {%- if col != blank -%}
-      {%- for product in col.products limit: 24 -%}
-        <li class="dl-card">
-          <a href="{{ product.url }}" class="dl-card__link">
-            <div class="dl-card__media">
-              {%- if product.featured_image -%}
-                {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 900px) 30vw, 90vw', alt: product.title }}
-                {%- if product.images[1] -%}{{ product.images[1] | image_url: width: 900 | image_tag: loading: 'lazy', class: 'dl-card__alt', alt: '' }}{%- endif -%}
-              {%- else -%}
-                <div class="dl-card__ph"></div>
-              {%- endif -%}
-            </div>
-            <h3>{{ product.title }}</h3>
-            <p class="dl-card__price">{{ product.price | money }}</p>
-          </a>
-        </li>
-      {%- endfor -%}
-      {%- endif -%}
-    </ul>
+{%- comment -%}
+  Product grid for the Store page and collection pages. Uses the shared dl-product-card snippet.
+  On a collection template, leave the collection setting empty to show the current collection.
+{%- endcomment -%}
+{%- liquid
+  assign col = section.settings.collection
+  if col == blank and collection
+    assign col = collection
+  endif
+-%}
+<section class="dl-shop dl-section dl-section--tight-top">
+  <div class="dl-wrap dl-wrap--wide">
+    {%- if col != blank -%}
+      {%- paginate col.products by 24 -%}
+        <ul class="dl-cards dl-cards--grid">
+          {%- for product in col.products -%}
+            {%- render 'dl-product-card', product: product, show_label: section.settings.show_label, show_gifting: section.settings.show_gifting, gifting_text: section.settings.gifting_text -%}
+          {%- endfor -%}
+        </ul>
+        {%- if col.products_count == 0 -%}
+          <p class="dl-shop__empty">{{ section.settings.empty_text }}</p>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          <nav class="dl-shop__pages" aria-label="Pagination">
+            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">Previous</a>{%- endif -%}
+            <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
 {"name":"Delighted shop grid","settings":[
-{"type":"collection","id":"collection","label":"Collection to show"}
+{"type":"collection","id":"collection","label":"Collection to show","info":"Leave empty on a collection template to show that collection."},
+{"type":"checkbox","id":"show_label","label":"Show occasion label","info":"Uses the product metafield custom.occasion, or a tag such as occasion:New arrival.","default":true},
+{"type":"checkbox","id":"show_gifting","label":"Show gifting line","default":true},
+{"type":"text","id":"gifting_text","label":"Gifting line","default":"Gift wrapping included · Handwritten note available"},
+{"type":"text","id":"empty_text","label":"Empty collection text","default":"New gift bags are on the way."}
 ],"presets":[{"name":"Delighted shop grid"}]}
 {% endschema %}

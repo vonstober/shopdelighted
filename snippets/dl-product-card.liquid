@@ -1,0 +1,61 @@
+{%- comment -%}
+  Delighted product card. One card style for the homepage trio, the Store page and collection pages.
+  4:5 portrait image, Playfair title, quiet price, optional small-caps occasion label and gifting line.
+
+  Accepts:
+  - product: {Object} product to show (required)
+  - show_label: {Boolean} show the occasion label when one exists
+  - show_gifting: {Boolean} show the gifting line under the price
+  - gifting_text: {String} text for the gifting line
+  - sizes: {String} sizes attribute for the image
+  - eager: {Boolean} load the image eagerly
+
+  Occasion label comes from the product metafield custom.occasion, or from a tag that starts with "occasion:"
+  (for example "occasion:New arrival").
+{%- endcomment -%}
+{%- liquid
+  assign img_sizes = sizes | default: '(min-width: 1200px) 30vw, (min-width: 750px) 45vw, 82vw'
+  assign img_loading = 'lazy'
+  if eager
+    assign img_loading = 'eager'
+  endif
+
+  assign img_alt = product.featured_image.alt | default: product.title
+
+  assign occasion = blank
+  if show_label
+    assign occasion = product.metafields.custom.occasion.value
+    if occasion == blank
+      for tag in product.tags
+        assign tag_down = tag | downcase
+        if tag_down contains 'occasion:'
+          assign occasion = tag | split: ':' | last | strip
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+<li class="dl-card">
+  <a href="{{ product.url }}" class="dl-card__link">
+    <div class="dl-card__media">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 1200 | image_tag: loading: img_loading, widths: '400, 600, 900, 1200', sizes: img_sizes, alt: img_alt }}
+        {%- if product.images[1] -%}
+          {{ product.images[1] | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: img_sizes, class: 'dl-card__alt', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        <div class="dl-card__ph" aria-hidden="true"></div>
+      {%- endif -%}
+    </div>
+    <div class="dl-card__body">
+      {%- if occasion != blank -%}<p class="dl-card__label">{{ occasion }}</p>{%- endif -%}
+      <h3 class="dl-card__title">{{ product.title }}</h3>
+      <p class="dl-card__price">
+        {%- if product.price_varies -%}From {% endif -%}
+        {{ product.price | money }}
+      </p>
+      {%- if show_gifting and gifting_text != blank -%}<p class="dl-card__gift">{{ gifting_text }}</p>{%- endif -%}
+    </div>
+  </a>
+</li>
