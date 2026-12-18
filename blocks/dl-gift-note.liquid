@@ -15,9 +15,48 @@
     rows="3"
     maxlength="{{ block.settings.max_length }}"
     placeholder="{{ block.settings.placeholder }}"
+    aria-describedby="DlGiftNoteCount-{{ block.id }}"
+    data-dl-note-input
   ></textarea>
-  {%- if block.settings.help != blank -%}<p class="dl-note-field__help">{{ block.settings.help }}</p>{%- endif -%}
+  <div class="dl-note-field__meta">
+    {%- if block.settings.help != blank -%}<p class="dl-note-field__help">{{ block.settings.help }}</p>{%- endif -%}
+    <p
+      id="DlGiftNoteCount-{{ block.id }}"
+      class="dl-note-field__count"
+      data-dl-note-count
+    >
+      <span data-dl-note-current>0</span> / {{ block.settings.max_length }}
+    </p>
+  </div>
 </div>
+<script>
+  (function () {
+    if (window.dlGiftNoteCounter) return;
+    window.dlGiftNoteCounter = true;
+    function update(input) {
+      var wrap = input.closest('.dl-note-field');
+      if (!wrap) return;
+      var current = wrap.querySelector('[data-dl-note-current]');
+      var count = wrap.querySelector('[data-dl-note-count]');
+      var max = input.maxLength > 0 ? input.maxLength : 0;
+      var len = input.value.length;
+      if (current) current.textContent = len;
+      if (count) count.classList.toggle('is-near-limit', max > 0 && len >= max * 0.9);
+    }
+    document.addEventListener('input', function (event) {
+      var t = event.target;
+      if (t && t.matches && t.matches('[data-dl-note-input]')) update(t);
+    });
+    function init() {
+      document.querySelectorAll('[data-dl-note-input]').forEach(update);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script>
 {% schema %}
 {
   "name": "Handwritten gift note",

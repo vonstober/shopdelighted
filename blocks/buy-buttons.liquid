@@ -231,12 +231,15 @@
             add_to_cart_text: add_to_cart_text
           %}
 
-          {% content_for 'block',
-            type: 'accelerated-checkout',
-            id: 'accelerated-checkout',
-            can_add_to_cart: can_add_to_cart,
-            form_obj: form
-          %}
+          {%- comment -%} Delighted: dynamic checkout can be switched off so shoppers do not skip the gift note. {%- endcomment -%}
+          {%- unless block_settings.hide_dynamic_checkout -%}
+            {% content_for 'block',
+              type: 'accelerated-checkout',
+              id: 'accelerated-checkout',
+              can_add_to_cart: can_add_to_cart,
+              form_obj: form
+            %}
+          {%- endunless -%}
         </div>
         {%- if block_settings.gift_card_form and product.gift_card? -%}
           </span>
@@ -463,6 +466,13 @@
       "id": "text_color",
       "label": "t:settings.text_color",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_dynamic_checkout",
+      "label": "Hide Buy it now buttons",
+      "info": "Keeps shoppers on Add to cart so the gift note is not skipped.",
+      "default": false
     },
     {
       "type": "header",
