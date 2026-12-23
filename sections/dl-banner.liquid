@@ -1,15 +1,31 @@
-{%- comment -%} Intro banner for the Store page. {%- endcomment -%}
-<section class="dl-banner">
+{%- comment -%}
+  Intro banner for the Store page and collection pages.
+  On a collection template, an empty heading or subheading falls back to the collection title and description.
+{%- endcomment -%}
+{%- liquid
+  assign heading = section.settings.heading
+  assign sub = section.settings.subheading
+  if collection
+    if heading == blank
+      assign heading = collection.title
+    endif
+    if sub == blank
+      assign sub = collection.description | strip_html | strip
+    endif
+  endif
+-%}
+<section class="dl-banner dl-banner--{{ section.settings.tone }}">
   <div class="dl-wrap">
-    <p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>
-    <h1>{{ section.settings.heading }}</h1>
-    <p class="dl-banner__sub">{{ section.settings.subheading }}</p>
+    {%- if section.settings.eyebrow != blank -%}<p class="dl-eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 class="dl-h1">{{ heading }}</h1>
+    {%- if sub != blank -%}<p class="dl-banner__sub">{{ sub }}</p>{%- endif -%}
   </div>
 </section>
 {% schema %}
 {"name":"Delighted store banner","settings":[
 {"type":"text","id":"eyebrow","label":"Eyebrow","default":"The store"},
-{"type":"text","id":"heading","label":"Heading","default":"Gift bags, gathered with care"},
-{"type":"textarea","id":"subheading","label":"Subheading","default":"A short, edited selection, ready for pickup in Burien or shipping across the United States."}
+{"type":"text","id":"heading","label":"Heading","default":"Gift bags, gathered with care","info":"On a collection page, leave empty to use the collection title."},
+{"type":"textarea","id":"subheading","label":"Subheading","default":"A short, edited selection, ready for pickup in Burien or shipping across the United States.","info":"On a collection page, leave empty to use the collection description."},
+{"type":"select","id":"tone","label":"Background","options":[{"value":"sage","label":"Sage"},{"value":"cream","label":"Cream"},{"value":"blush","label":"Blush"}],"default":"sage"}
 ],"presets":[{"name":"Delighted store banner"}]}
 {% endschema %}
