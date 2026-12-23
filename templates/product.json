@@ -239,7 +239,8 @@
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "padding-inline-end": 0,
+                "hide_dynamic_checkout": true
               },
               "blocks": {
                 "quantity": {
@@ -294,7 +295,7 @@
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
-                "padding-block-start": 0,
+                "padding-block-start": 4,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
@@ -310,16 +311,23 @@
             "dl_gift_note": {
               "type": "dl-gift-note",
               "settings": {}
+            },
+            "dl_pickup_line": {
+              "type": "dl-pickup-line",
+              "settings": {
+                "text": "Free pickup in Burien, daily 10am to 5pm, or flat-rate shipping."
+              }
             }
           },
           "block_order": [
             "group_icgrde",
+            "text_aEtTtq",
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "dl_gift_note",
             "buy_buttons_eYQEYi",
-            "dl_gift_details",
-            "text_aEtTtq"
+            "dl_pickup_line",
+            "dl_gift_details"
           ]
         }
       },
